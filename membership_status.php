@@ -33,7 +33,7 @@ if ($status === 'Accepted') {
             <div class="alert alert-error" style="text-align:center;font-weight:600;">
                 Sorry, your membership request is rejected.
             </div>
-            <p class="sub" style="margin-top:0;">If you believe this was a mistake, please contact the school administration.</p>
+            <p class="sub" style="margin-top:0;">If you believe this was a mistake, please contact the college administration.</p>
         <?php else: ?>
             <div class="alert alert-warning" style="text-align:center;font-weight:600;">
                 Your membership request is still Pending admin approval.
