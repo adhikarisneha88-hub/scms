@@ -82,12 +82,7 @@ include __DIR__ . '/../includes/admin_header.php';
                                     <button type="submit" name="decision" value="Rejected" class="btn btn-danger btn-sm">Reject</button>
                                 </form>
                             <?php endif; ?>
-                            <form method="POST" action="requests.php" onsubmit="return confirm('Remove this member? This permanently deletes their account, complaints, and feedback. This cannot be undone.');">
-                                <?php scms_csrf_field(); ?>
-                                <input type="hidden" name="action" value="remove_member">
-                                <input type="hidden" name="user_id" value="<?php echo $r['user_id']; ?>">
-                                <button type="submit" class="btn btn-outline btn-sm" style="color:var(--danger);border-color:var(--danger);">Remove Member</button>
-                            </form>
+                            <button type="button" class="btn btn-outline btn-sm remove-member-btn" style="color:var(--danger);border-color:var(--danger);" data-user-id="<?php echo (int)$r['user_id']; ?>" data-name="<?php echo scms_clean($r['full_name']); ?>">Remove Member</button>
                         </div>
                     </td>
                 </tr>
@@ -97,5 +92,33 @@ include __DIR__ . '/../includes/admin_header.php';
         </div>
     <?php endif; ?>
 </div>
+
+<div class="modal-overlay" id="removeMemberModal">
+    <div class="modal-box">
+        <h2>Remove member?</h2>
+        <p style="color:var(--muted);font-size:.92rem;">
+            This will permanently delete <strong id="removeMemberName"></strong>'s account, complaints, and feedback. This cannot be undone.
+        </p>
+        <form method="POST" action="requests.php">
+            <?php scms_csrf_field(); ?>
+            <input type="hidden" name="action" value="remove_member">
+            <input type="hidden" name="user_id" id="removeUserId" value="">
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="scmsCloseModal('removeMemberModal')">Cancel</button>
+                <button type="submit" class="btn btn-danger">Remove Member</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.remove-member-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        document.getElementById('removeUserId').value = btn.dataset.userId;
+        document.getElementById('removeMemberName').textContent = btn.dataset.name;
+        scmsOpenModal('removeMemberModal');
+    });
+});
+</script>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
